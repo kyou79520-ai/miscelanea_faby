@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Catálogo de Productos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">📦 Catálogo de Productos</h2>
+    <a href="{{ url_for('agregar_producto') }}" class="btn btn-success fw-bold">➕ Nuevo Producto</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('productos') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="buscar" class="form-control" placeholder="🔍 Buscar por ID o Nombre..." value="{{ buscar }}">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio Venta</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <td class="fw-bold text-primary">#{{ p[0] }}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{ p[1] }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ p[2] }}</strong><br>
+                        <small class="text-muted">{{ p[3] }}</small>
+                    </td>
+                    <td>{{ p[4] }}</td>
+                    <td class="text-success fw-bold">${{ "%.2f"|format(p[7]|float) }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('editar_producto', id_producto=p[0]) }}" 
+                           class="btn btn-sm btn-outline-primary" title="Editar">
+                           ✏️ Editar
+                        </a>
+
+                        <a href="{{ url_for('confirmar_eliminar_producto', id_producto=p[0]) }}" 
+                           class="btn btn-sm btn-outline-danger" title="Eliminar">
+                           🗑️ Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">
+                        No se encontraron productos.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

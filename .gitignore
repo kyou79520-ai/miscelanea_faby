@@ -1,0 +1,18 @@
+# Credenciales y config
+.env
+config.php
+config.local.*
+
+# Base de datos
+*.sqlite
+*.db
+*.sql
+
+# Dependencias
+node_modules/
+vendor/
+__pycache__/
+
+# Logs y temporales
+*.log
+tmp/

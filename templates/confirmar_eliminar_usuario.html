@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Baja de Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-danger text-white rounded-top-4">
+                <h3 class="mb-0">⚠️ Confirmar baja de usuario</h3>
+            </div>
+
+            <div class="card-body p-4">
+                <p class="fs-5">Estás a punto de dar de baja el siguiente usuario:</p>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID Usuario</th>
+                        <td>{{ usuario_db[0] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nombre</th>
+                        <td>{{ usuario_db[1] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Usuario</th>
+                        <td>{{ usuario_db[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Rol</th>
+                        <td>{{ usuario_db[3] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estado actual</th>
+                        <td>
+                            {% if usuario_db[4] == 1 %}
+                                Activo
+                            {% else %}
+                                Inactivo
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Fecha registro</th>
+                        <td>{{ usuario_db[5] }}</td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-danger">
+                    Esta acción no eliminará físicamente el usuario, solo lo marcará como inactivo.
+                </div>
+
+                <form action="{{ url_for('eliminar_usuario', id_usuario=usuario_db[0]) }}" method="POST" class="text-end">
+                    <a href="{{ url_for('usuarios') }}" class="btn btn-light me-2">Cancelar</a>
+                    <button type="submit" class="btn btn-danger fw-bold">Sí, dar de baja</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

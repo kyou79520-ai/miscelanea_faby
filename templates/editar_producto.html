@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Editar Producto{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-primary">✏️ Editar Producto</h3>
+                <p class="text-muted">Modifica los datos del producto o actualiza su foto.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form action="{{ url_for('editar_producto', id_producto=producto[0]) }}" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-danger">ID Producto</label>
+                            <input type="text" class="form-control bg-light fw-bold" value="{{ producto[0] }}" readonly title="El ID es único y no se puede modificar">
+                            <div class="form-text text-muted">No editable</div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Código de Barras</label>
+                            <input type="text" name="codigo_barras" class="form-control bg-light" value="{{ producto[1] }}" readonly title="La clave no se puede modificar">
+                            <div class="form-text text-muted">No editable</div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">Nombre del Producto</label>
+                            <input type="text" name="nombre" class="form-control" value="{{ producto[2] }}" required>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Descripción (Opcional)</label>
+                            <input type="text" name="descripcion" class="form-control" value="{{ producto[3] if producto[3] else '' }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Categoría</label>
+                            <select name="id_categoria" class="form-select" required>
+                                {% for cat in categorias %}
+                                    <option value="{{ cat[0] }}" {% if cat[0] == producto[4] %}selected{% endif %}>{{ cat[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Unidad de Medida</label>
+                            <select name="id_unidad" class="form-select" required>
+                                {% for un in unidades %}
+                                    <option value="{{ un[0] }}" {% if un[0] == producto[5] %}selected{% endif %}>{{ un[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Precio Compra ($)</label>
+                            <input type="number" step="0.01" name="precio_compra" class="form-control" value="{{ producto[6] if producto[6] is not none else '' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Precio Venta ($)</label>
+                            <input type="number" step="0.01" name="precio_venta" class="form-control" value="{{ producto[7] }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Estado</label>
+                            <select name="activo" class="form-select">
+                                <option value="1" {% if producto[8] == 1 %}selected{% endif %}>Activo (Visible)</option>
+                                <option value="0" {% if producto[8] == 0 %}selected{% endif %}>Inactivo</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <label class="form-label fw-bold">Imagen actual</label><br>
+                            {% if producto[9] %}
+                                <img src="{{ url_for('static', filename='img/' + producto[9]) }}" alt="Imagen del producto" class="img-thumbnail" style="max-width: 180px;">
+                            {% else %}
+                                <p class="text-muted mb-0">Este producto no tiene imagen registrada.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-12 mt-2">
+                            <label class="form-label fw-bold text-success">📸 Actualizar Foto (Opcional)</label>
+                            <input type="file" name="imagen" class="form-control" accept="image/png, image/jpeg, image/jpg">
+                            <div class="form-text">Si no subes nada, se mantendrá la foto actual.</div>
+                        </div>
+
+                        <div class="col-12 mt-4 text-end">
+                            <a href="{{ url_for('productos') }}" class="btn btn-light me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-4 fw-bold">💾 Guardar Cambios</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

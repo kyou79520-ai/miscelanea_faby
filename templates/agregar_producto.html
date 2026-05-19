@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Producto{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-primary">➕ Nuevo Producto</h3>
+                <p class="text-muted">Llena los datos y sube una foto para identificarlo rápido en caja.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form action="{{ url_for('agregar_producto') }}" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Código de Barras</label>
+                            <input type="text" name="codigo_barras" class="form-control" placeholder="Ej. 7501000123456" required autofocus>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Nombre del Producto</label>
+                            <input type="text" name="nombre" class="form-control" placeholder="Ej. Coca Cola 600ml" required>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Descripción (Opcional)</label>
+                            <input type="text" name="descripcion" class="form-control" placeholder="Detalles extra del producto...">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Categoría</label>
+                            <select name="id_categoria" class="form-select" required>
+                                <option value="">Selecciona...</option>
+                                {% for cat in categorias %}
+                                    <option value="{{ cat[0] }}">{{ cat[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Unidad de Medida</label>
+                            <select name="id_unidad" class="form-select" required>
+                                <option value="">Selecciona...</option>
+                                {% for un in unidades %}
+                                    <option value="{{ un[0] }}">{{ un[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Precio Compra ($)</label>
+                            <input type="number" step="0.01" name="precio_compra" class="form-control" placeholder="0.00" min="0">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Precio Venta ($)</label>
+                            <input type="number" step="0.01" name="precio_venta" class="form-control" placeholder="0.00" min="0" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Estado</label>
+                            <select name="activo" class="form-select">
+                                <option value="1">Activo (Visible)</option>
+                                <option value="0">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <label class="form-label fw-bold text-success">📸 Foto del Producto</label>
+                            <input type="file" name="imagen" class="form-control" accept="image/png, image/jpeg, image/jpg">
+                            <div class="form-text">
+                                Formatos permitidos: JPG, PNG. Si lo dejas vacío, se usará la imagen por defecto.
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4 text-end">
+                            <a href="{{ url_for('productos') }}" class="btn btn-light me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-4 fw-bold">💾 Guardar Producto</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

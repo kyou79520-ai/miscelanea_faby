@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso - Miscelánea Faby</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            background-color: #ffffff;
+        }
+        .bg-image {
+            /* Tu imagen del pasillo del súper */
+            background-image: url('https://images.unsplash.com/photo-1534723452862-4c874018d66d?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px;
+        }
+        .form-box {
+            width: 100%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid h-100">
+    <div class="row h-100 g-0">
+        
+        <div class="col-lg-6 d-none d-lg-block bg-image"></div>
+        
+        <div class="col-lg-6 col-md-12 login-container bg-white">
+            <div class="form-box text-center">
+                
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="width: 100px; margin-bottom: 20px;" onerror="this.style.display='none'">
+                
+                <h2 class="fw-bold mb-2">Bienvenido de nuevo</h2>
+                <p class="text-muted mb-4">Punto de Venta - Miscelánea Faby</p>
+
+                {% if error %}
+                    <div class="alert alert-danger fw-bold shadow-sm" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert alert-success fw-bold shadow-sm" role="alert">
+                        {{ message }}
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <form action="/login" method="POST" class="text-start">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Nombre de usuario</label>
+                        <input type="text" name="usuario" class="form-control form-control-lg border-2" required autofocus>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between">
+                            <label class="form-label fw-bold">Contraseña</label>
+                            <a href="/recuperar_password" class="text-decoration-none text-primary fw-bold" style="font-size: 0.9rem;">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <input type="password" name="password" class="form-control form-control-lg border-2" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm" style="padding: 15px;">
+                        Iniciar Sesión
+                    </button>
+                </form>
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

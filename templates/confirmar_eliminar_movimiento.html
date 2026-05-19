@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Eliminación de Movimiento{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-danger text-white rounded-top-4">
+                <h3 class="mb-0">⚠️ Confirmar eliminación</h3>
+            </div>
+
+            <div class="card-body p-4">
+                <p class="fs-5">Estás a punto de eliminar el siguiente movimiento de inventario:</p>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID Movimiento</th>
+                        <td>{{ movimiento[0] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Fecha</th>
+                        <td>{{ movimiento[1] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Producto</th>
+                        <td>{{ movimiento[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Código</th>
+                        <td>{{ movimiento[3] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Tipo</th>
+                        <td>{{ movimiento[4] }} - {{ movimiento[5] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cantidad</th>
+                        <td>{{ movimiento[6]|int }}</td>
+                    </tr>
+                    <tr>
+                        <th>Referencia</th>
+                        <td>{{ movimiento[7] or '-' }}</td>
+                    </tr>
+                </table>
+
+                {% if movimiento[8] %}
+                    <div class="alert alert-warning">
+                        Este movimiento fue generado por una venta y no puede eliminarse manualmente.
+                    </div>
+                    <div class="text-end">
+                        <a href="{{ url_for('movimientos') }}" class="btn btn-secondary">Regresar</a>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">
+                        Esta acción eliminará el movimiento manual. El sistema validará que el stock no quede negativo.
+                    </div>
+
+                    <form action="{{ url_for('eliminar_movimiento', id_movimiento=movimiento[0]) }}" method="POST" class="text-end">
+                        <a href="{{ url_for('movimientos') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-danger fw-bold">Sí, eliminar movimiento</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

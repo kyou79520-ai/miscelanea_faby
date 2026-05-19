@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-primary">✏️ Editar Usuario</h3>
+                <p class="text-muted">El ID es campo llave y no se puede modificar.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ID Usuario</label>
+                        <input type="text" class="form-control" value="{{ usuario_db[0] }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre completo</label>
+                        <input type="text" name="nombre" class="form-control" value="{{ usuario_db[1] }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Usuario</label>
+                        <input type="text" name="usuario" class="form-control" value="{{ usuario_db[2] }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nueva contraseña</label>
+                        <input type="password" name="contrasena" class="form-control" placeholder="Dejar vacío si no deseas cambiarla">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Rol</label>
+                        <select name="rol" class="form-select" required>
+                            <option value="cajero" {% if usuario_db[3] == 'cajero' %}selected{% endif %}>Cajero</option>
+                            <option value="admin" {% if usuario_db[3] == 'admin' %}selected{% endif %}>Administrador</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select name="activo" class="form-select" required>
+                            <option value="1" {% if usuario_db[4] == 1 %}selected{% endif %}>Activo</option>
+                            <option value="0" {% if usuario_db[4] == 0 %}selected{% endif %}>Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('usuarios') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

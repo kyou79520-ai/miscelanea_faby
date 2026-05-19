@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Registrar Movimiento{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-info">📥 Nuevo Movimiento</h3>
+                <p class="text-muted">Agrega o retira mercancía del inventario en piezas enteras.</p>
+            </div>
+            <div class="card-body p-4">
+                
+                <form action="/agregar_movimiento" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Producto</label>
+                        <select name="id_producto" class="form-select" required>
+                            <option value="">Selecciona el producto...</option>
+                            {% for p in productos %}
+                                <option value="{{ p[0] }}">{{ p[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tipo de Movimiento</label>
+                        <select name="id_tipo_movimiento" class="form-select" required>
+                            <option value="">Selecciona entrada o salida...</option>
+                            {% for tm in tipos_movimiento %}
+                                <option value="{{ tm[0] }}">{{ tm[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Cantidad (Piezas)</label>
+                        <input type="number" step="1" min="1" name="cantidad" class="form-control form-control-lg" placeholder="0" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Referencia / Factura</label>
+                        <input type="text" name="referencia" class="form-control" placeholder="Ej. Fac-1234, Ajuste manual">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Observaciones</label>
+                        <textarea name="observaciones" class="form-control" rows="2" placeholder="Motivo del movimiento..."></textarea>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('stock') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-info text-white px-4 fw-bold">💾 Guardar Movimiento</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

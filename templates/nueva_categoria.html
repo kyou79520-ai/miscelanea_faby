@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Categoría{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-warning">➕ Nueva Categoría</h3>
+                <p class="text-muted">Registra una nueva categoría para clasificar productos.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre de la categoría</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ejemplo: Bebidas" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="3" placeholder="Descripción opcional de la categoría"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select name="activo" class="form-select" required>
+                            <option value="1">Activa</option>
+                            <option value="0">Inactiva</option>
+                        </select>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('categorias') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-warning px-4 fw-bold">Guardar categoría</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

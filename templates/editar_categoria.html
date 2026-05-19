@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Editar Categoría{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-primary">✏️ Editar Categoría</h3>
+                <p class="text-muted">El ID es campo llave y no se puede modificar.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ID Categoría</label>
+                        <input type="text" class="form-control" value="{{ categoria[0] }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre de la categoría</label>
+                        <input type="text" name="nombre" class="form-control" value="{{ categoria[1] }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="3">{{ categoria[2] or '' }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select name="activo" class="form-select" required>
+                            <option value="1" {% if categoria[3] == 1 %}selected{% endif %}>Activa</option>
+                            <option value="0" {% if categoria[3] == 0 %}selected{% endif %}>Inactiva</option>
+                        </select>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('categorias') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Historial de Ventas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-success mb-1">🧾 Historial de Ventas</h2>
+        <p class="text-muted mb-0">Consulta las ventas realizadas en el punto de venta.</p>
+    </div>
+    <a href="{{ url_for('pos') }}" class="btn btn-success fw-bold">💵 Nueva venta</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('ventas') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="buscar" class="form-control" placeholder="Buscar por ID, folio, cajero o estado..." value="{{ buscar }}">
+            <button type="submit" class="btn btn-success">Buscar</button>
+            <a href="{{ url_for('ventas') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Folio</th>
+                    <th>Fecha</th>
+                    <th>Cajero</th>
+                    <th>Total</th>
+                    <th>Recibido</th>
+                    <th>Cambio</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in ventas %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ v[0] }}</span></td>
+                    <td><strong>{{ v[1] }}</strong></td>
+                    <td>{{ v[2] }}</td>
+                    <td>{{ v[3] }}</td>
+                    <td class="fw-bold">${{ "%.2f"|format(v[4]|float) }}</td>
+                    <td>${{ "%.2f"|format((v[5] or 0)|float) }}</td>
+                    <td>${{ "%.2f"|format((v[6] or 0)|float) }}</td>
+                    <td>
+                        {% if v[7] == 'completada' %}
+                            <span class="badge bg-success">Completada</span>
+                        {% else %}
+                            <span class="badge bg-danger">Cancelada</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('detalle_venta', id_venta=v[0]) }}" class="btn btn-sm btn-outline-primary">Detalle</a>
+                        {% if v[7] == 'completada' %}
+                            <a href="{{ url_for('confirmar_cancelar_venta', id_venta=v[0]) }}" class="btn btn-sm btn-outline-danger">Cancelar</a>
+                        {% else %}
+                            <span class="text-muted small">Sin acciones</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center py-4 text-muted">No hay ventas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

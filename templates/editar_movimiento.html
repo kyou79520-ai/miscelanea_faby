@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Editar Movimiento{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-primary">✏️ Editar Movimiento</h3>
+                <p class="text-muted">El ID del movimiento es campo llave y no se puede modificar.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ID Movimiento</label>
+                        <input type="text" class="form-control" value="{{ movimiento[0] }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Producto</label>
+                        <select name="id_producto" class="form-select" required>
+                            {% for p in productos %}
+                                <option value="{{ p[0] }}" {% if p[0] == movimiento[1] %}selected{% endif %}>{{ p[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tipo de Movimiento</label>
+                        <select name="id_tipo_movimiento" class="form-select" required>
+                            {% for tm in tipos_movimiento %}
+                                <option value="{{ tm[0] }}" {% if tm[0] == movimiento[3] %}selected{% endif %}>
+                                    {{ tm[1] }} - {{ tm[2] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Cantidad</label>
+                        <input type="number" name="cantidad" class="form-control" min="1" step="1" value="{{ movimiento[6]|int }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Referencia</label>
+                        <input type="text" name="referencia" class="form-control" value="{{ movimiento[7] or '' }}">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Observaciones</label>
+                        <textarea name="observaciones" class="form-control" rows="3">{{ movimiento[9] or '' }}</textarea>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('movimientos') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - Miscelánea Faby{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1 class="fw-bold mb-1">🏠 Panel de Control</h1>
+    <p class="text-muted mb-0">
+        Bienvenido al sistema de punto de venta e inventario de Miscelánea Faby.
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Ventas de hoy</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="fw-bold mb-0">{{ ventas_hoy }}</h2>
+                    <div class="fs-1">🧾</div>
+                </div>
+                <small class="text-muted">Ventas completadas</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total vendido hoy</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="fw-bold text-success mb-0">${{ "%.2f"|format(total_hoy|float) }}</h2>
+                    <div class="fs-1">💵</div>
+                </div>
+                <small class="text-muted">Solo ventas activas</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Productos activos</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="fw-bold mb-0">{{ productos_activos }}</h2>
+                    <div class="fs-1">📦</div>
+                </div>
+                <small class="text-muted">Disponibles en catálogo</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Stock bajo</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="fw-bold text-warning mb-0">{{ stock_bajo }}</h2>
+                    <div class="fs-1">⚠️</div>
+                </div>
+                <small class="text-muted">Revisar inventario</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="fw-bold mb-1">🛒 Operación diaria</h4>
+                <p class="text-muted mb-0">Funciones principales para vender y consultar inventario.</p>
+            </div>
+
+            <div class="card-body px-4 pb-4">
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('pos') }}" class="btn btn-primary btn-lg text-start rounded-3">
+                        🛒 Punto de venta
+                        <div class="small opacity-75">Agregar productos al carrito, cobrar y finalizar ventas.</div>
+                    </a>
+
+                    <a href="{{ url_for('ventas') }}" class="btn btn-outline-success btn-lg text-start rounded-3">
+                        🧾 Historial de ventas
+                        <div class="small text-muted">Consultar ventas, detalles, cambios y cancelaciones.</div>
+                    </a>
+
+                    <a href="{{ url_for('stock') }}" class="btn btn-outline-info btn-lg text-start rounded-3">
+                        📊 Stock
+                        <div class="small text-muted">Consultar existencias actuales de productos.</div>
+                    </a>
+
+                    <a href="{{ url_for('movimientos') }}" class="btn btn-outline-secondary btn-lg text-start rounded-3">
+                        📋 Historial de inventario
+                        <div class="small text-muted">Revisar entradas, salidas, ventas y cancelaciones.</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="fw-bold mb-1">⚙️ Administración</h4>
+                <p class="text-muted mb-0">Opciones para configurar productos y catálogos del sistema.</p>
+            </div>
+
+            <div class="card-body px-4 pb-4">
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('productos') }}" class="btn btn-outline-dark btn-lg text-start rounded-3">
+                        📦 Catálogo de productos
+                        <div class="small text-muted">Consultar, editar o dar de baja productos.</div>
+                    </a>
+
+                    <a href="{{ url_for('agregar_producto') }}" class="btn btn-outline-primary btn-lg text-start rounded-3">
+                        ➕ Nuevo producto
+                        <div class="small text-muted">Registrar productos nuevos en el sistema.</div>
+                    </a>
+
+                    <a href="{{ url_for('agregar_movimiento') }}" class="btn btn-outline-warning btn-lg text-start rounded-3">
+                        📥 Ajuste de inventario
+                        <div class="small text-muted">Registrar entradas o salidas manuales de stock.</div>
+                    </a>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a href="{{ url_for('categorias') }}" class="btn btn-outline-secondary w-100 py-3 rounded-3">
+                                🏷️ Categorías
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{{ url_for('unidades') }}" class="btn btn-outline-secondary w-100 py-3 rounded-3">
+                                🔖 Unidades
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3">📌 Recomendación de uso</h4>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 h-100">
+                            <strong>1. Vender</strong>
+                            <p class="text-muted small mb-0">Usar Punto de venta para agregar varios productos al carrito.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 h-100">
+                            <strong>2. Cobrar</strong>
+                            <p class="text-muted small mb-0">Capturar efectivo recibido y revisar el cambio automático.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 h-100">
+                            <strong>3. Revisar</strong>
+                            <p class="text-muted small mb-0">Consultar el historial de ventas y el detalle del ticket.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 h-100">
+                            <strong>4. Administrar</strong>
+                            <p class="text-muted small mb-0">Registrar productos, categorías, unidades o ajustes de inventario.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3">🕒 Últimas ventas</h4>
+
+                {% if ultimas_ventas %}
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for v in ultimas_ventas %}
+                                <tr>
+                                    <td>{{ v[0] }}</td>
+                                    <td>${{ "%.2f"|format(v[1]|float) }}</td>
+                                    <td>
+                                        {% if v[2] == 'completada' %}
+                                            <span class="badge bg-success">Completada</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Cancelada</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <a href="{{ url_for('ventas') }}" class="btn btn-outline-success w-100 mt-2">
+                        Ver historial completo
+                    </a>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <div class="fs-1">🧾</div>
+                        <p class="mb-0">Todavía no hay ventas registradas.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

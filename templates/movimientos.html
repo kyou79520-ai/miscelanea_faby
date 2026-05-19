@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Movimientos de Inventario{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-info mb-1">📋 Movimientos de Inventario</h2>
+        <p class="text-muted mb-0">Consulta, modifica y elimina movimientos manuales del inventario.</p>
+    </div>
+    <a href="{{ url_for('agregar_movimiento') }}" class="btn btn-info text-white fw-bold">📥 Nuevo movimiento</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('movimientos') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="buscar" class="form-control" placeholder="Buscar por ID, producto, código, referencia u observación..." value="{{ buscar }}">
+            <button type="submit" class="btn btn-info text-white">Buscar</button>
+            <a href="{{ url_for('movimientos') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Código</th>
+                    <th>Tipo</th>
+                    <th class="text-center">Cantidad</th>
+                    <th>Referencia</th>
+                    <th>Origen</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in movimientos %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ m[0] }}</span></td>
+                    <td>{{ m[1] }}</td>
+                    <td><strong>{{ m[2] }}</strong></td>
+                    <td>{{ m[3] }}</td>
+                    <td>
+                        {% if m[5] == 'ENTRADA' %}
+                            <span class="badge bg-success">{{ m[4] }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ m[4] }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">{{ m[6]|int }}</td>
+                    <td>{{ m[7] or '-' }}</td>
+                    <td>
+                        {% if m[8] %}
+                            <span class="badge bg-primary">Venta #{{ m[8] }}</span>
+                        {% else %}
+                            <span class="badge bg-light text-dark">Manual</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if m[8] %}
+                            <span class="text-muted small">Bloqueado</span>
+                        {% else %}
+                            <a href="{{ url_for('editar_movimiento', id_movimiento=m[0]) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a href="{{ url_for('confirmar_eliminar_movimiento', id_movimiento=m[0]) }}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center py-4 text-muted">No hay movimientos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

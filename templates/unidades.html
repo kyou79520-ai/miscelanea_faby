@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Unidades de Medida{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-success mb-1">📏 Unidades de Medida</h2>
+        <p class="text-muted mb-0">Administración de unidades utilizadas en los productos.</p>
+    </div>
+    <a href="{{ url_for('nueva_unidad') }}" class="btn btn-success fw-bold">➕ Nueva unidad</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('unidades') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="buscar" class="form-control" placeholder="Buscar por ID, nombre o abreviatura..." value="{{ buscar }}">
+            <button type="submit" class="btn btn-success">Buscar</button>
+            <a href="{{ url_for('unidades') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Abreviatura</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in unidades %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ u[0] }}</span></td>
+                    <td><strong>{{ u[1] }}</strong></td>
+                    <td>{{ u[2] }}</td>
+                    <td>
+                        {% if u[3] == 1 %}
+                            <span class="badge bg-success">Activa</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactiva</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('editar_unidad', id_unidad=u[0]) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{{ url_for('confirmar_eliminar_unidad', id_unidad=u[0]) }}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">No hay unidades registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

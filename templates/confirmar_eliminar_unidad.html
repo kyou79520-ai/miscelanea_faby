@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Baja de Unidad{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-danger text-white rounded-top-4">
+                <h3 class="mb-0">⚠️ Confirmar baja de unidad</h3>
+            </div>
+
+            <div class="card-body p-4">
+                <p class="fs-5">Estás a punto de dar de baja la siguiente unidad de medida:</p>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID Unidad</th>
+                        <td>{{ unidad[0] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nombre</th>
+                        <td>{{ unidad[1] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Abreviatura</th>
+                        <td>{{ unidad[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estado actual</th>
+                        <td>
+                            {% if unidad[3] == 1 %}
+                                Activa
+                            {% else %}
+                                Inactiva
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Productos activos relacionados</th>
+                        <td>{{ productos_ligados }}</td>
+                    </tr>
+                </table>
+
+                {% if productos_ligados > 0 %}
+                    <div class="alert alert-warning">
+                        No se puede dar de baja esta unidad porque tiene productos activos relacionados.
+                        Primero cambia esos productos a otra unidad o dales de baja.
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('unidades') }}" class="btn btn-secondary">Regresar</a>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">
+                        Esta acción no borrará físicamente la unidad, solo la marcará como inactiva.
+                    </div>
+
+                    <form action="{{ url_for('eliminar_unidad', id_unidad=unidad[0]) }}" method="POST" class="text-end">
+                        <a href="{{ url_for('unidades') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-danger fw-bold">Sí, dar de baja</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

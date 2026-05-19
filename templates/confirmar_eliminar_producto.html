@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-danger">🗑️ Confirmar Eliminación</h3>
+                <p class="text-muted">Revisa los datos antes de eliminar el producto.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-danger">ID Producto</label>
+                        <input type="text" class="form-control bg-light fw-bold" value="{{ producto[0] }}" readonly>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Código de Barras</label>
+                        <input type="text" class="form-control bg-light" value="{{ producto[1] }}" readonly>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label fw-bold">Nombre del Producto</label>
+                        <input type="text" class="form-control bg-light" value="{{ producto[2] }}" readonly>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Descripción</label>
+                        <input type="text" class="form-control bg-light" value="{{ producto[3] if producto[3] else '' }}" readonly>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Precio Venta ($)</label>
+                        <input type="text" class="form-control bg-light" value="{{ producto[4] }}" readonly>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Estado</label>
+                        <input type="text" class="form-control bg-light" value="{{ 'Activo' if producto[5] == 1 else 'Inactivo' }}" readonly>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <label class="form-label fw-bold">Imagen actual</label><br>
+                        {% if producto[6] %}
+                            <img src="{{ url_for('static', filename='img/' + producto[6]) }}"
+                                 alt="Imagen del producto"
+                                 class="img-thumbnail"
+                                 style="max-width: 180px;">
+                        {% else %}
+                            <p class="text-muted mb-0">Este producto no tiene imagen registrada.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <div class="alert alert-danger mb-0" role="alert">
+                            <strong>Atención:</strong> esta acción eliminará el registro del producto. Si tiene historial relacionado, la base de datos puede impedir la eliminación.
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4 text-end">
+                        <a href="{{ url_for('productos') }}" class="btn btn-light me-2">Cancelar</a>
+
+                        <form action="{{ url_for('eliminar_producto', id_producto=producto[0]) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-danger px-4 fw-bold">
+                                🗑️ Sí, eliminar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

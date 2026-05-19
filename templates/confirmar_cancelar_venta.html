@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Cancelación de Venta{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-danger text-white rounded-top-4">
+                <h3 class="mb-0">⚠️ Confirmar cancelación de venta</h3>
+            </div>
+
+            <div class="card-body p-4">
+                <p class="fs-5">Estás a punto de cancelar la siguiente venta:</p>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID Venta</th>
+                        <td>{{ venta[0] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Folio</th>
+                        <td>{{ venta[1] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Fecha</th>
+                        <td>{{ venta[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cajero</th>
+                        <td>{{ venta[3] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Total</th>
+                        <td>${{ "%.2f"|format(venta[4]|float) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estado actual</th>
+                        <td>{{ venta[7] }}</td>
+                    </tr>
+                </table>
+
+                <h5 class="fw-bold mt-4">Productos que regresarán al inventario</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Producto</th>
+                                <th>Código</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in detalles %}
+                            <tr>
+                                <td>{{ d[0] }}</td>
+                                <td>{{ d[1] }}</td>
+                                <td>{{ d[2]|int }}</td>
+                                <td>${{ "%.2f"|format(d[4]|float) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if venta[7] == 'cancelada' %}
+                    <div class="alert alert-warning">
+                        Esta venta ya está cancelada.
+                    </div>
+                    <div class="text-end">
+                        <a href="{{ url_for('ventas') }}" class="btn btn-secondary">Regresar</a>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">
+                        Al confirmar, la venta se marcará como cancelada y los productos serán regresados al inventario.
+                    </div>
+
+                    <form action="{{ url_for('cancelar_venta', id_venta=venta[0]) }}" method="POST" class="text-end">
+                        <a href="{{ url_for('ventas') }}" class="btn btn-light me-2">Cancelar acción</a>
+                        <button type="submit" class="btn btn-danger fw-bold">Sí, cancelar venta</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
