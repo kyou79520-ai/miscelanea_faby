@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar Prefijo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-danger">🗑️ Eliminar Prefijo</h3>
+                <p class="text-muted">Esta acción no se puede deshacer.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <p>¿Seguro que quieres eliminar este prefijo? Dejará de sugerir categorías para los códigos que empiecen así.</p>
+
+                <ul class="list-group mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Prefijo</span> <strong><code>{{ prefijo_db[1] }}</code></strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Etiqueta / Marca</span> <strong>{{ prefijo_db[2] or '-' }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Categoría sugerida</span> <strong>{{ prefijo_db[3] }}</strong>
+                    </li>
+                </ul>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('prefijos') }}" class="btn btn-light">Cancelar</a>
+                    <form action="{{ url_for('eliminar_prefijo', id_prefijo=prefijo_db[0]) }}" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-danger fw-bold">Sí, eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

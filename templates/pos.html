@@ -65,15 +65,28 @@
                 {% if carrito %}
                     <ul class="list-group list-group-flush">
                         {% for item in carrito %}
-                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
-                            <div>
-                                <h6 class="fw-bold mb-0">{{ item.nombre }}</h6>
-                                <small class="text-muted">${{ "%.2f"|format(item.precio_venta|float) }} x {{ item.cantidad|int }} pz</small>
+                        <li class="list-group-item px-0 py-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold mb-0">{{ item.nombre }}</h6>
+                                    <small class="text-muted">${{ "%.2f"|format(item.precio_venta|float) }} c/u · stock: {{ item.stock_actual|int }}</small>
+                                </div>
+                                <h6 class="fw-bold mb-0 text-success">${{ "%.2f"|format(item.subtotal|float) }}</h6>
                             </div>
-                            <div class="text-end">
-                                <h6 class="fw-bold mb-1">${{ "%.2f"|format(item.subtotal|float) }}</h6>
-                                <form action="/quitar_del_carrito/{{ item.id_producto }}" method="POST" style="display:inline;">
-                                    <button type="submit" class="btn btn-sm btn-link text-danger p-0 text-decoration-none">🗑️ Quitar</button>
+                            <div class="d-flex align-items-center gap-2">
+                                <form action="/disminuir_carrito/{{ item.id_producto }}" method="POST" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary fw-bold" title="Quitar uno">−</button>
+                                </form>
+                                <form action="/actualizar_carrito/{{ item.id_producto }}" method="POST" class="m-0 d-flex">
+                                    <input type="number" name="cantidad" value="{{ item.cantidad|int }}" min="0" max="{{ item.stock_actual|int }}"
+                                           class="form-control form-control-sm text-center fw-bold" style="width: 70px;"
+                                           onchange="this.form.submit()">
+                                </form>
+                                <form action="/aumentar_carrito/{{ item.id_producto }}" method="POST" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary fw-bold" title="Agregar uno">+</button>
+                                </form>
+                                <form action="/quitar_del_carrito/{{ item.id_producto }}" method="POST" class="m-0 ms-auto">
+                                    <button type="submit" class="btn btn-sm btn-link text-danger p-0 text-decoration-none" title="Eliminar del carrito">🗑️</button>
                                 </form>
                             </div>
                         </li>

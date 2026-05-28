@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Prefijo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h3 class="fw-bold text-warning">➕ Nuevo Prefijo</h3>
+                <p class="text-muted">
+                    Registra los primeros dígitos que comparten los productos de una marca
+                    y la categoría que debe sugerirse al darlos de alta.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Prefijo (dígitos iniciales)</label>
+                        <input type="text" name="prefijo" class="form-control" inputmode="numeric"
+                               placeholder="Ejemplo: 750100" required autofocus>
+                        <div class="form-text">Solo números, entre 2 y 13 dígitos. El sistema usará el prefijo más largo que coincida.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Categoría sugerida</label>
+                        <select name="id_categoria" class="form-select" required>
+                            <option value="">Selecciona...</option>
+                            {% for cat in categorias %}
+                                <option value="{{ cat[0] }}">{{ cat[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Etiqueta / Marca (opcional)</label>
+                        <input type="text" name="etiqueta" class="form-control" placeholder="Ejemplo: Sabritas">
+                        <div class="form-text">Solo una nota para que reconozcas el prefijo fácilmente.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select name="activo" class="form-select" required>
+                            <option value="1">Activo</option>
+                            <option value="0">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{{ url_for('prefijos') }}" class="btn btn-light me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-warning px-4 fw-bold">Guardar prefijo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

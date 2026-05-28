@@ -12,26 +12,37 @@
 
             <div class="card-body p-4">
                 <form action="{{ url_for('agregar_producto') }}" method="POST" enctype="multipart/form-data">
-                    
+
                     <div class="row g-3">
+                        <div class="col-12">
+                            <div id="avisoExiste" class="alert alert-warning d-none mb-0" role="alert">
+                                ⚠️ Este código de barras <strong>ya está registrado</strong>. Los datos se cargaron;
+                                al guardar se <strong>actualizará</strong> el producto existente.
+                            </div>
+                            <div id="avisoSugerencia" class="alert alert-info d-none mb-0" role="alert">
+                                🏷️ <span id="textoSugerencia"></span>
+                                <span class="text-muted">(puedes cambiarla si no corresponde)</span>
+                            </div>
+                        </div>
+
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Código de Barras</label>
-                            <input type="text" name="codigo_barras" class="form-control" placeholder="Ej. 7501000123456" required autofocus>
+                            <input type="text" id="codigo_barras" name="codigo_barras" class="form-control" placeholder="Ej. 7501000123456" required autofocus autocomplete="off">
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Nombre del Producto</label>
-                            <input type="text" name="nombre" class="form-control" placeholder="Ej. Coca Cola 600ml" required>
+                            <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Coca Cola 600ml" required>
                         </div>
-                        
+
                         <div class="col-12">
                             <label class="form-label fw-bold">Descripción (Opcional)</label>
-                            <input type="text" name="descripcion" class="form-control" placeholder="Detalles extra del producto...">
+                            <input type="text" id="descripcion" name="descripcion" class="form-control" placeholder="Detalles extra del producto...">
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Categoría</label>
-                            <select name="id_categoria" class="form-select" required>
+                            <select id="id_categoria" name="id_categoria" class="form-select" required>
                                 <option value="">Selecciona...</option>
                                 {% for cat in categorias %}
                                     <option value="{{ cat[0] }}">{{ cat[1] }}</option>
@@ -41,7 +52,7 @@
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Unidad de Medida</label>
-                            <select name="id_unidad" class="form-select" required>
+                            <select id="id_unidad" name="id_unidad" class="form-select" required>
                                 <option value="">Selecciona...</option>
                                 {% for un in unidades %}
                                     <option value="{{ un[0] }}">{{ un[1] }}</option>
@@ -51,17 +62,17 @@
 
                         <div class="col-md-4">
                             <label class="form-label fw-bold">Precio Compra ($)</label>
-                            <input type="number" step="0.01" name="precio_compra" class="form-control" placeholder="0.00" min="0">
+                            <input type="number" step="0.01" id="precio_compra" name="precio_compra" class="form-control" placeholder="0.00" min="0">
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label fw-bold">Precio Venta ($)</label>
-                            <input type="number" step="0.01" name="precio_venta" class="form-control" placeholder="0.00" min="0" required>
+                            <input type="number" step="0.01" id="precio_venta" name="precio_venta" class="form-control" placeholder="0.00" min="0" required>
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label fw-bold">Estado</label>
-                            <select name="activo" class="form-select">
+                            <select id="activo" name="activo" class="form-select">
                                 <option value="1">Activo (Visible)</option>
                                 <option value="0">Inactivo</option>
                             </select>
@@ -77,7 +88,7 @@
 
                         <div class="col-12 mt-4 text-end">
                             <a href="{{ url_for('productos') }}" class="btn btn-light me-2">Cancelar</a>
-                            <button type="submit" class="btn btn-primary px-4 fw-bold">💾 Guardar Producto</button>
+                            <button type="submit" id="btnGuardar" class="btn btn-primary px-4 fw-bold">💾 Guardar Producto</button>
                         </div>
                     </div>
                 </form>
@@ -85,4 +96,96 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const inputCodigo = document.getElementById('codigo_barras');
+    const aviso = document.getElementById('avisoExiste');
+    const avisoSug = document.getElementById('avisoSugerencia');
+    const textoSug = document.getElementById('textoSugerencia');
+    const btnGuardar = document.getElementById('btnGuardar');
+    if (!inputCodigo) return;
+
+    const campos = {
+        nombre: document.getElementById('nombre'),
+        descripcion: document.getElementById('descripcion'),
+        id_categoria: document.getElementById('id_categoria'),
+        id_unidad: document.getElementById('id_unidad'),
+        precio_compra: document.getElementById('precio_compra'),
+        precio_venta: document.getElementById('precio_venta'),
+        activo: document.getElementById('activo'),
+    };
+
+    function modoNuevo() {
+        if (aviso) aviso.classList.add('d-none');
+        if (btnGuardar) {
+            btnGuardar.textContent = '💾 Guardar Producto';
+            btnGuardar.classList.remove('btn-warning');
+            btnGuardar.classList.add('btn-primary');
+        }
+    }
+
+    function modoActualizar() {
+        if (aviso) aviso.classList.remove('d-none');
+        if (btnGuardar) {
+            btnGuardar.textContent = '🔄 Actualizar Producto';
+            btnGuardar.classList.remove('btn-primary');
+            btnGuardar.classList.add('btn-warning');
+        }
+    }
+
+    function rellenar(p) {
+        campos.nombre.value = p.nombre || '';
+        campos.descripcion.value = p.descripcion || '';
+        campos.id_categoria.value = p.id_categoria != null ? String(p.id_categoria) : '';
+        campos.id_unidad.value = p.id_unidad != null ? String(p.id_unidad) : '';
+        campos.precio_compra.value = p.precio_compra !== '' ? p.precio_compra : '';
+        campos.precio_venta.value = p.precio_venta !== '' ? p.precio_venta : '';
+        campos.activo.value = p.activo != null ? String(p.activo) : '1';
+    }
+
+    function ocultarSugerencia() {
+        if (avisoSug) avisoSug.classList.add('d-none');
+    }
+
+    // Aplica la categoría sugerida por el prefijo del código (solo sugerencia).
+    function aplicarSugerencia(s) {
+        if (!s || !avisoSug || !textoSug) { ocultarSugerencia(); return; }
+        campos.id_categoria.value = String(s.id_categoria);
+        const marca = s.etiqueta ? (s.etiqueta + ' · ') : '';
+        textoSug.textContent = 'Detectado por prefijo ' + s.prefijo + ': ' + marca + s.categoria;
+        avisoSug.classList.remove('d-none');
+    }
+
+    function buscar() {
+        const codigo = inputCodigo.value.trim();
+        if (!codigo) { modoNuevo(); ocultarSugerencia(); return; }
+
+        fetch('/api/productos/por_codigo?codigo=' + encodeURIComponent(codigo))
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.existe) {
+                    rellenar(data);
+                    modoActualizar();
+                    ocultarSugerencia();
+                } else {
+                    modoNuevo();
+                    aplicarSugerencia(data ? data.sugerencia : null);
+                }
+            })
+            .catch(() => { modoNuevo(); ocultarSugerencia(); });
+    }
+
+    inputCodigo.addEventListener('change', buscar);
+    inputCodigo.addEventListener('blur', buscar);
+    inputCodigo.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();   // evita enviar el formulario al escanear
+            buscar();
+        }
+    });
+})();
+</script>
 {% endblock %}

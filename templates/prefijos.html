@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Prefijos de código{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-warning mb-1">🔢 Prefijos de código de barras</h2>
+        <p class="text-muted mb-0">
+            Identifican el tipo de producto por el inicio del código (la marca/fabricante).
+            Se usan como <strong>sugerencia</strong> al dar de alta productos nuevos.
+        </p>
+    </div>
+    <div class="text-end">
+        <a href="{{ url_for('sugerir_prefijos') }}" class="btn btn-outline-primary fw-bold mb-2">🔎 Sugerir desde catálogo</a><br>
+        <a href="{{ url_for('nuevo_prefijo') }}" class="btn btn-warning fw-bold">➕ Nuevo prefijo</a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('prefijos') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="buscar" class="form-control" placeholder="Buscar por prefijo, etiqueta o categoría..." value="{{ buscar }}">
+            <button type="submit" class="btn btn-warning">Buscar</button>
+            <a href="{{ url_for('prefijos') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Prefijo</th>
+                    <th>Etiqueta / Marca</th>
+                    <th>Categoría sugerida</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in prefijos %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ p[0] }}</span></td>
+                    <td><code class="fs-6">{{ p[1] }}</code></td>
+                    <td>{{ p[2] or '-' }}</td>
+                    <td><span class="badge bg-info text-dark">{{ p[3] }}</span></td>
+                    <td>
+                        {% if p[4] == 1 %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('editar_prefijo', id_prefijo=p[0]) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{{ url_for('confirmar_eliminar_prefijo', id_prefijo=p[0]) }}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">
+                        No hay prefijos registrados. Usa <strong>“Sugerir desde catálogo”</strong> o crea uno manualmente.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

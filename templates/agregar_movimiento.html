@@ -14,8 +14,8 @@
                 <form action="/agregar_movimiento" method="POST">
                     <div class="mb-3">
                         <label class="form-label fw-bold">Producto</label>
-                        <select name="id_producto" class="form-select" required>
-                            <option value="">Selecciona el producto...</option>
+                        <select name="id_producto" id="select-producto" class="form-select" required>
+                            <option value="">Busca o selecciona el producto...</option>
                             {% for p in productos %}
                                 <option value="{{ p[0] }}">{{ p[1] }}</option>
                             {% endfor %}
@@ -57,4 +57,17 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('#select-producto').select2({
+        theme: 'bootstrap-5',
+        placeholder: 'Busca o selecciona el producto...',
+        allowClear: true,
+        language: { noResults: function () { return 'No se encontró ningún producto'; } }
+    });
+});
+</script>
 {% endblock %}

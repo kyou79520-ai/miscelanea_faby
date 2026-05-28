@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block title %}Corte de Caja{% endblock %}
+
+{% block content %}
+<style>
+    @media print {
+        .sidebar, .no-print { display: none !important; }
+        .content { padding: 0 !important; }
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="page-title">💰 Corte de Caja</h3>
+        <p class="page-subtitle">Periodo: <strong>{{ etiqueta }}</strong></p>
+    </div>
+    <button type="button" class="btn btn-outline-dark fw-bold no-print" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<!-- Selector de periodo -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 no-print">
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-end gap-3">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('corte_caja', periodo='dia') }}"
+                   class="btn {{ 'btn-primary' if periodo == 'dia' and not rango_activo else 'btn-outline-primary' }}">Hoy</a>
+                <a href="{{ url_for('corte_caja', periodo='semana') }}"
+                   class="btn {{ 'btn-primary' if periodo == 'semana' and not rango_activo else 'btn-outline-primary' }}">Esta semana</a>
+                <a href="{{ url_for('corte_caja', periodo='mes') }}"
+                   class="btn {{ 'btn-primary' if periodo == 'mes' and not rango_activo else 'btn-outline-primary' }}">Este mes</a>
+            </div>
+
+            <form action="{{ url_for('corte_caja') }}" method="GET" class="d-flex align-items-end gap-2 ms-auto">
+                <div>
+                    <label class="form-label fw-bold mb-1 small">Desde</label>
+                    <input type="date" name="desde" value="{{ desde }}" class="form-control">
+                </div>
+                <div>
+                    <label class="form-label fw-bold mb-1 small">Hasta</label>
+                    <input type="date" name="hasta" value="{{ hasta }}" class="form-control">
+                </div>
+                <button type="submit" class="btn {{ 'btn-primary' if rango_activo else 'btn-outline-secondary' }} fw-bold">Aplicar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Tarjetas resumen -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <div class="text-muted small">Ventas completadas</div>
+                <div class="fs-3 fw-bold">{{ num_ventas }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <div class="text-muted small">Total vendido</div>
+                <div class="fs-3 fw-bold text-success">${{ "%.2f"|format(total_vendido|float) }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <div class="text-muted small">Efectivo recibido</div>
+                <div class="fs-3 fw-bold">${{ "%.2f"|format(total_efectivo|float) }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <div class="text-muted small">Cambio entregado</div>
+                <div class="fs-3 fw-bold">${{ "%.2f"|format(total_cambio|float) }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if num_canceladas and num_canceladas > 0 %}
+<div class="alert alert-secondary">
+    🚫 Ventas canceladas en el periodo: <strong>{{ num_canceladas }}</strong>
+    (${{ "%.2f"|format(total_canceladas|float) }})
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <!-- Por método de pago -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3"><h5 class="fw-bold mb-0">💳 Por método de pago</h5></div>
+            <div class="card-body">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Método</th><th class="text-end">Ventas</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                        {% for m in por_metodo %}
+                        <tr><td>{{ m[0] }}</td><td class="text-end">{{ m[1] }}</td><td class="text-end fw-bold">${{ "%.2f"|format(m[2]|float) }}</td></tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-muted py-3">Sin ventas en el periodo.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Por cajero -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3"><h5 class="fw-bold mb-0">👥 Por cajero</h5></div>
+            <div class="card-body">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Cajero</th><th class="text-end">Ventas</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                        {% for c in por_cajero %}
+                        <tr><td>{{ c[0] }}</td><td class="text-end">{{ c[1] }}</td><td class="text-end fw-bold">${{ "%.2f"|format(c[2]|float) }}</td></tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-muted py-3">Sin ventas en el periodo.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Más vendidos -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3"><h5 class="fw-bold mb-0">🔥 Productos más vendidos</h5></div>
+            <div class="card-body">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Producto</th><th class="text-end">Unidades</th><th class="text-end">Importe</th></tr></thead>
+                    <tbody>
+                        {% for p in mas_vendidos %}
+                        <tr>
+                            <td>{{ p[0] }}<br><small class="text-muted">{{ p[1] }}</small></td>
+                            <td class="text-end fw-bold">{{ p[2]|int }}</td>
+                            <td class="text-end">${{ "%.2f"|format(p[3]|float) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-muted py-3">Sin ventas en el periodo.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menos vendidos -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3"><h5 class="fw-bold mb-0">🐢 Productos menos vendidos</h5></div>
+            <div class="card-body">
+                <p class="text-muted small mb-2">Incluye productos activos sin ventas en el periodo.</p>
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Producto</th><th class="text-end">Unidades</th></tr></thead>
+                    <tbody>
+                        {% for p in menos_vendidos %}
+                        <tr>
+                            <td>{{ p[0] }}<br><small class="text-muted">{{ p[1] }}</small></td>
+                            <td class="text-end fw-bold {{ 'text-danger' if p[2]|int == 0 else '' }}">{{ p[2]|int }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="2" class="text-center text-muted py-3">No hay productos activos.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bajo stock -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3"><h5 class="fw-bold mb-0 text-danger">⚠️ Precauciones por bajo stock</h5></div>
+            <div class="card-body">
+                {% if bajo_stock %}
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Producto</th><th>Código</th><th class="text-end">Stock actual</th><th class="text-end">Stock mínimo</th></tr></thead>
+                    <tbody>
+                        {% for p in bajo_stock %}
+                        <tr class="{{ 'table-danger' if p[2]|int <= 0 else 'table-warning' }}">
+                            <td class="fw-bold">{{ p[0] }}</td>
+                            <td><small class="text-muted">{{ p[1] }}</small></td>
+                            <td class="text-end fw-bold">{{ p[2]|int }}</td>
+                            <td class="text-end">{{ p[3]|int }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-success mb-0">✅ Ningún producto está por debajo de su stock mínimo.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

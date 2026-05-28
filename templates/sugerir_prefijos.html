@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Sugerir Prefijos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1">🔎 Sugerir prefijos desde el catálogo</h2>
+        <p class="text-muted mb-0">
+            El sistema agrupó tus productos por los primeros dígitos del código y propone la
+            categoría <strong>más repetida</strong> de cada grupo. Revisa la <strong>confianza</strong>,
+            marca las que quieras y guárdalas.
+        </p>
+    </div>
+    <a href="{{ url_for('prefijos') }}" class="btn btn-outline-secondary">← Volver a prefijos</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('sugerir_prefijos') }}" method="GET" class="d-flex gap-2 align-items-end">
+            <div>
+                <label class="form-label fw-bold mb-1">Largo del prefijo a analizar</label>
+                <select name="longitud" class="form-select" onchange="this.form.submit()">
+                    {% for n in [5, 6, 7, 8, 9] %}
+                        <option value="{{ n }}" {% if n == longitud %}selected{% endif %}>{{ n }} dígitos</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Analizar</button>
+        </form>
+        <div class="form-text mt-2">
+            💡 Más dígitos = prefijos más específicos (menos coincidencias falsas).
+            Menos dígitos = reglas más generales.
+        </div>
+    </div>
+</div>
+
+<form action="{{ url_for('guardar_sugerencias_prefijos') }}" method="POST">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center" style="width:46px;">
+                            <input type="checkbox" id="marcarTodos" class="form-check-input">
+                        </th>
+                        <th>Prefijo</th>
+                        <th>Categoría sugerida</th>
+                        <th class="text-center">Productos</th>
+                        <th class="text-center">Confianza</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sugerencias %}
+                    <tr>
+                        <td class="text-center">
+                            <input type="checkbox" name="sugerencia" class="form-check-input chk-sug"
+                                   value="{{ s.prefijo }}|{{ s.id_categoria }}">
+                        </td>
+                        <td><code class="fs-6">{{ s.prefijo }}</code></td>
+                        <td><span class="badge bg-info text-dark">{{ s.categoria }}</span></td>
+                        <td class="text-center">
+                            {{ s.en_categoria }} de {{ s.productos }}
+                        </td>
+                        <td class="text-center">
+                            {% if s.confianza == 100 %}
+                                <span class="badge bg-success">{{ s.confianza }}%</span>
+                            {% elif s.confianza >= 60 %}
+                                <span class="badge bg-warning text-dark">{{ s.confianza }}%</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ s.confianza }}%</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            No se encontraron prefijos nuevos para sugerir con este largo.
+                            Prueba con menos dígitos o registra alguno manualmente.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if sugerencias %}
+    <div class="text-end mt-3">
+        <button type="submit" class="btn btn-success px-4 fw-bold">💾 Guardar prefijos marcados</button>
+    </div>
+    {% endif %}
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const maestro = document.getElementById('marcarTodos');
+    if (!maestro) return;
+    maestro.addEventListener('change', function () {
+        document.querySelectorAll('.chk-sug').forEach(c => { c.checked = maestro.checked; });
+    });
+})();
+</script>
+{% endblock %}

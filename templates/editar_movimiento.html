@@ -19,7 +19,7 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">Producto</label>
-                        <select name="id_producto" class="form-select" required>
+                        <select name="id_producto" id="select-producto" class="form-select" required>
                             {% for p in productos %}
                                 <option value="{{ p[0] }}" {% if p[0] == movimiento[1] %}selected{% endif %}>{{ p[1] }}</option>
                             {% endfor %}
@@ -61,4 +61,17 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('#select-producto').select2({
+        theme: 'bootstrap-5',
+        placeholder: 'Busca o selecciona el producto...',
+        allowClear: false,
+        language: { noResults: function () { return 'No se encontró ningún producto'; } }
+    });
+});
+</script>
 {% endblock %}
